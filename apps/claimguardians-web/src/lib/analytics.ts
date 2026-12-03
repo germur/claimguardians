@@ -42,7 +42,9 @@ export function getTechnicalSource(): string {
   } catch { return source === 'internal' ? 'unavailable' : source; }
 }
 
-export function sendAnalyticsEvent(name: 'generate_lead' | 'contact_click', params: Record<string, string | number | (() => void)>): void {
+type EstimateReviewEvent = 'estimate_review_opened' | 'estimate_document_request_copied';
+
+export function sendAnalyticsEvent(name: 'generate_lead' | 'contact_click' | EstimateReviewEvent, params: Record<string, string | number | (() => void)>): void {
   if (isInternalVisit()) {
     if (typeof params.event_callback === 'function') params.event_callback();
     return;
@@ -61,7 +63,7 @@ export function sendAnalyticsEvent(name: 'generate_lead' | 'contact_click', para
 }
 
 function leadParams(fields: Record<string, string>): Record<string, string> {
-  const leadTypes = ['general', 'claim_review', 'contact', 'nc_general', 'denied_claim_review', 'service_review'];
+  const leadTypes = ['general', 'claim_review', 'contact', 'nc_general', 'denied_claim_review', 'service_review', 'estimate_review'];
   return {
     ...getPageContext(),
     ...(fields.landing_page ? { landing_page: safePagePath(fields.landing_page) } : {}),

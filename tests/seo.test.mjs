@@ -42,7 +42,7 @@ test('sitemap lists exactly the indexable canonical pages', async () => {
   }
   for (const match of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
     const lastmod = match[1].match(/<lastmod>(.*?)<\/lastmod>/)?.[1];
-    assert.ok(lastmod && /^2026-(10-19|11-18|11-19|11-25)(T.*)?$/.test(lastmod), 'Stable content modification date required');
+    assert.ok(lastmod && /^2026-(10-19|11-18|11-19|11-25|12-03)(T.*)?$/.test(lastmod), 'Stable content modification date required');
   }
 });
 
@@ -77,6 +77,10 @@ test('priority claim pages have descriptive links inside related content', () =>
     ['/resources/roof-damage-insurance-claim/', '/service-areas/boca-raton/'],
     ['/resources/water-damage-insurance-claim/', '/services/mold-claims/'],
     ['/services/denied-claims/', '/resources/home-insurance-claim-denied/'],
+    ['/services/denied-claims/', '/resources/how-to-read-an-insurance-claim-estimate/'],
+    ['/resources/recoverable-depreciation/', '/resources/how-to-read-an-insurance-claim-estimate/'],
+    ['/resources/supplemental-homeowners-insurance-claim/', '/resources/how-to-read-an-insurance-claim-estimate/'],
+    ['/resources/how-to-read-an-insurance-claim-estimate/', '/services/denied-claims/'],
     ['/services/fire-damage/', '/service-areas/los-angeles/'],
     ['/services/water-damage/', '/resources/water-damage-insurance-claim/'],
     ['/services/water-damage/', '/service-areas/miami/'],

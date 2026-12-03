@@ -67,7 +67,7 @@
         "accountId": "6383758232",
         "containerId": "267799791",
         "tagId": "11",
-        "name": "GA4 - Lead and contact events",
+          "name": "GA4 - Lead, contact and estimate tool events",
         "type": "gaawe",
         "parameter": [
           {
@@ -497,7 +497,7 @@
         "accountId": "6383758232",
         "containerId": "267799791",
         "triggerId": "10",
-        "name": "CG - Confirmed leads and contact clicks",
+          "name": "CG - Lead, contact and estimate tool events",
         "type": "CUSTOM_EVENT",
         "customEventFilter": [
           {
@@ -511,7 +511,7 @@
               {
                 "type": "TEMPLATE",
                 "key": "arg1",
-                "value": "^(generate_lead|contact_click)$"
+                  "value": "^(generate_lead|contact_click|estimate_review_opened|estimate_document_request_copied)$"
               }
             ]
           }

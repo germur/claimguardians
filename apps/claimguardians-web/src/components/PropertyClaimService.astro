@@ -5,6 +5,7 @@ import EligibilityTest from './EligibilityTest';
 import ServicePreparation from './ServicePreparation.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { feeTerms, serviceDetails, type ServiceSlug } from '../data/service-details';
+import { estimateComparisonPath } from '../lib/estimate-comparison';
 
 const { service } = Astro.props as { service: ServiceSlug };
 const detail = serviceDetails[service];
@@ -66,6 +67,7 @@ const process = [
       <li><strong>Adjustments.</strong> Identify the deductible, depreciation or other payment adjustments listed separately.</li>
       <li><strong>Documents.</strong> Save the insurer’s written explanation and the inspection or photo that supports each disputed item.</li>
     </ul>
+    <p class="text-slate-700">If you’re trying to make sense of the check, see <a class="underline text-[#006775]" href={estimateComparisonPath}>what to ask when insurance pays less than the repair estimate</a> or tell us what happened and request a review.</p>
     <p class="text-slate-700">If the insurer declined coverage for part or all of the loss, start with <a class="underline text-[#006775]" href="/resources/home-insurance-claim-denied/">what to do after a written denial</a> to match the explanation to your policy and evidence.</p>
   </div></section>}
   {service === 'fire-damage' && <section class="section-white"><div class="section-inner max-w-4xl space-y-5">

@@ -39,6 +39,32 @@ La publicación d2477c1 resolvió formularios, atribución y retiró cifras sin 
 
 ## Referencias
 
+### Comparación de estimados · 3 de diciembre de 2026
+
+El CRM registró 22 reclamos de agua y viento en Carolina del Norte con un pago inferior al estimado de All Claims. La observación ayuda a elegir el problema. Los documentos del ejemplo son ficticios y el conteo describe expedientes observados.
+
+Consultas exploradas en inglés: *insurance estimate vs contractor estimate*, *insurance paid less than contractor estimate* y *how to read an insurance claim estimate*. La consulta exploratoria mostró guías de comparación por partida, guías de lectura de Xactimate y páginas sobre pagos insuficientes. Esta revisión no fija posiciones de Google en EE. UU. ni estima volumen. La lectura actual de Search Console para la propiedad exacta estuvo bloqueada por el límite del conector.
+
+| Necesidad | Intención | Destino |
+| --- | --- | --- |
+| Entender qué hacer tras recibir un pago menor que el estimado y explicar la situación con sus propias palabras | Informativa y práctica, con acceso a revisión profesional | `/resources/how-to-read-an-insurance-claim-estimate/`. Punto de partida según los documentos que tiene la persona, mensaje para el asegurador y solicitud de revisión en la misma URL. |
+| Pedir ayuda para resolver un reclamo denegado o pagado parcialmente | Comercial y transaccional | `/services/denied-claims/`. La página explica el servicio y enlaza a la guía desde su bloque de estimados. |
+| Documentar daño adicional o entender la depreciación | Informativa específica | Las guías de reclamos suplementarios y depreciación definen esos procesos y enlazan a la página cuando el lector necesita aclarar el pago. |
+
+Si solo tiene el pago o aviso, el propietario obtiene un mensaje para pedir el estimado detallado y el desglose del pago. Si quiere hablar con el equipo, el relato y el estado de los documentos pasan al formulario vigente y se pueden editar antes de enviarlo. El formulario conserva los archivos para el seguimiento. El contenedor preparado mide la copia del mensaje y la apertura de la revisión. Los eventos excluyen el relato y los datos de contacto. La solicitud confirmada conserva `generate_lead` y la URL de entrada.
+
+Fuentes: [Comparación de estimados de Adjusterio](https://www.adjusterio.com/guides/compare-insurance-repair-estimates) y [valor real en efectivo y costo de reposición de NC DOI](https://www.ncdoi.gov/consumers/homeowners-insurance/actual-cash-value-vs-replacement-cost-value).
+
+### Herramientas siguientes a partir de patrones del CRM
+
+| Tarea y urgencia | Formato propuesto | Destino editorial inicial |
+| --- | --- | --- |
+| Documentar daños en el piso mientras hay acceso a fotos, registros del plomero y reportes de secado | Checklist por habitación. La persona selecciona las zonas, marca los documentos que ya tiene y descarga la lista de lo que le falta reunir. | `/resources/water-damage-insurance-claim/` |
+| Entender qué evidencia buscar tras recibir una denegación por daños de techo | Selector de razones comunes de la carta. Devuelve preguntas para aclarar la razón escrita y una lista de fotos e informes que puede cotejar. Video corto con una carta ficticia en la misma página. | `/resources/roof-damage-insurance-claim/`, enlazada a la guía general de denegación |
+| Organizar cuándo ocurrieron la fuga, el secado y el hallazgo de moho para un reclamo de Florida | Línea de tiempo con fechas opcionales y una lista de informes vinculados a cada hito. La persona puede descargar el resumen y decidir si solicita una revisión. | Apartado de Florida en `/services/mold-claims/`, con entrada contextual desde la guía de agua |
+
+Antes de abrir una URL adicional, revisar si los resultados y las consultas observadas muestran una tarea distinta y asignarle un destino principal. Medir desde impresiones y clics por consulta y URL hasta uso de la herramienta, solicitudes confirmadas y solicitudes calificadas en el CRM.
+
 ### Revisión del 18 de noviembre de 2026
 
 Las mejoras de Los Ángeles, Sacramento y Miami se basan en consultas reales de la propiedad exacta, resultados comerciales observados y revisión de la indexación. Se mantiene una URL comercial por localidad, con contenido específico por daño como apoyo. La necesidad informativa de iniciar una reclamación se atiende dentro del contexto de servicio y con enlaces a la guía existente; no se crean variantes por keyword ni páginas de servicios jurídicos. Evidencia, límites, intención y cambios: [RECUPERACION-SEO-2026-11-18.md](RECUPERACION-SEO-2026-11-18.md).

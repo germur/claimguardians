@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import EstimateReview from '../../components/EstimateReview';
+import { insurerDocumentRequest } from '../../lib/estimate-comparison';
+
+const heading = 'Insurance paid less than your repair estimate?';
+const description = 'Received less than your contractor’s estimate? Get the documents to ask for, a message for your insurer and help reviewing the difference.';
+---
+
+<BaseLayout title="Insurance Estimate vs. Contractor Estimate | Claim Guardians" description={description}>
+  <PageHero title={heading} eyebrow="Help with a property claim payment" current="Insurance payment and repair estimate"
+    parent={{ label: 'Resources', href: '/resources/' }} ctaLabel="" compact
+    description="Your contractor is asking about repairs and you’re trying to make sense of the check. Tell us what happened. We’ll show you what to ask your insurer for and how to get help reviewing the difference." />
+
+  <section id="estimate-tool" class="section-muted" aria-label="Get help with your claim payment">
+    <div class="section-inner max-w-6xl">
+      <EstimateReview client:load />
+      <noscript>
+        <style is:inline>#estimate-tool astro-island { display: none; }</style>
+        <div class="space-y-3">
+          <h2 class="text-xl font-bold">Ask for the estimate and payment breakdown</h2>
+          <p>{insurerDocumentRequest}</p>
+          <a class="btn-accent" href="/contact/">Contact Claim Guardians for a review</a>
+        </div>
+      </noscript>
+    </div>
+  </section>
+
+  <article class="section-white">
+    <div class="section-inner max-w-4xl space-y-10 text-slate-700">
+      <section class="space-y-4">
+        <h2 class="section-heading">How to read an insurance claim estimate</h2>
+        <ol class="list-decimal space-y-3 pl-5">
+          <li><strong>Start with the itemized estimates.</strong> Find the insurer’s repair estimate and the contractor’s quote for the same damage. Find the payment statement separately. If you only have a check and a quote, request the insurer’s itemized estimate so you can see what work it priced.</li>
+          <li><strong>Match equivalent repairs.</strong> Compare the room, the work proposed, the material, the measured quantity and the price per unit. If one estimate groups several tasks together, ask for a breakdown before comparing the amounts.</li>
+          <li><strong>Read the payment breakdown.</strong> Look for the replacement cost estimate, actual cash value, deductible, depreciation and prior payments. Ask which entries explain the amount paid so far. The <a class="underline text-[#006775]" href="/resources/recoverable-depreciation/">guide to recoverable depreciation</a> explains what to look for in that part of the statement.</li>
+        </ol>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="section-heading">Worked example with a damaged floor</h2>
+        <p>Suppose a contractor quotes <strong>$12,500</strong>, the insurer estimates <strong>$9,800</strong> at replacement cost and the homeowner has received <strong>$6,500</strong> for those repairs. The repair estimates differ by <strong>$2,700</strong>. The quote is <strong>$6,000</strong> above the payments received.</p>
+        <p>The insurer’s estimate is <strong>$3,300</strong> above its payments so far. Ask what accounts for that difference in the payment statement. In this example, the contractor’s estimate lists replacing the full kitchen floor, while the insurer’s estimate lists a partial repair. The question to ask is <em>“What area did the adjuster measure, and which part of the floor does the estimate include?”</em> These are illustrative amounts.</p>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="section-heading">What to do with the differences</h2>
+        <p>List the repairs you want explained and keep the relevant lines, photos and measurements together. Ask the insurer for a written explanation of the work it included and any adjustments that affect the payment. If new or omitted damage is the issue, see <a class="underline text-[#006775]" href="/resources/supplemental-homeowners-insurance-claim/">what to document for a supplemental claim</a>.</p>
+        <p>If you want a second look at the estimates or the decision, learn how <a class="underline text-[#006775]" href="/services/denied-claims/">Claim Guardians reviews denied or underpaid property claims</a>.</p>
+        <a class="btn-accent" href="#estimate-tool">Get help with my claim</a>
+      </section>
+
+      <section class="space-y-3 border-t border-slate-200 pt-6">
+        <h2 class="text-xl font-bold text-[#082142]">Sources</h2>
+        <ul class="space-y-2">
+          <li><a class="underline text-[#006775]" href="https://www.ncdoi.gov/consumers/homeowners-insurance/actual-cash-value-vs-replacement-cost-value">North Carolina Department of Insurance · Actual cash value and replacement cost</a></li>
+          <li><a class="underline text-[#006775]" href="https://www.ncdoi.gov/consumers/homeowners-insurance/loss-prevention-and-aftermath">North Carolina Department of Insurance · Obtaining repair estimates after a loss</a></li>
+          <li><a class="underline text-[#006775]" href="https://www.tdi.texas.gov/tips/working-with-adjuster.html">Texas Department of Insurance · Working with your insurer’s adjuster</a></li>
+        </ul>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

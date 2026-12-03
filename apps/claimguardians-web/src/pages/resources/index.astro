@@ -1,6 +1,7 @@
 ---
 import PageHero from "../../components/PageHero.astro";
 import { editorialGuides, guideHref } from '../../data/editorial-guides';
+import { estimateComparisonPath } from '../../lib/estimate-comparison';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
 
@@ -156,6 +157,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <section data-search-group aria-labelledby="property-claim-guides">
         <h2 id="property-claim-guides" class="section-heading mb-6">Guides for common claim decisions</h2>
         <div class="grid gap-4 md:grid-cols-2">
+          <article data-search-item class="bg-white border border-slate-200 rounded-2xl p-5">
+            <p class="eyebrow mb-2">Claim payment help</p>
+            <h3 class="text-xl font-bold"><a class="underline text-[#006775]" href={estimateComparisonPath}>Insurance paid less than your repair estimate?</a></h3>
+            <p class="mt-3 text-slate-600">Find out what to ask your insurer for or request help reviewing the insurance payment and your contractor’s estimate.</p>
+          </article>
           {editorialGuides.map(guide => <article data-search-item class="bg-white border border-slate-200 rounded-2xl p-5">
             <p class="eyebrow mb-2">{guide.category}</p>
             <h3 class="text-xl font-bold"><a class="underline text-[#006775]" href={guideHref(guide.slug)}>{guide.heading}</a></h3>

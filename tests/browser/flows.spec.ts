@@ -50,7 +50,7 @@ test('resources search filters, clears, and cards target real sections', async (
   await expect(page.locator('#search-empty')).toBeVisible();
   await expect(page.locator('[data-search-item]:visible')).toHaveCount(0);
   await page.getByRole('button', { name: 'Show all resources' }).click();
-  await expect(page.locator('[data-search-item]:visible')).toHaveCount(23);
+  await expect(page.locator('[data-search-item]:visible')).toHaveCount(24);
   const expectedMatches = (await page.locator('[data-search-item]').allTextContents()).filter(text => text.toLowerCase().includes('deductible')).length;
   await search.fill('deductible');
   await expect(page.locator('#glossary')).toBeVisible();

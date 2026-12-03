@@ -1,7 +1,10 @@
+import { estimateComparisonPath } from './estimate-comparison.ts';
+
 const citySlugs = ['miami', 'fort-lauderdale', 'west-palm-beach', 'boca-raton', 'orlando', 'kissimmee', 'daytona-beach', 'lakeland', 'tampa', 'fort-myers', 'cape-coral', 'naples', 'jacksonville', 'los-angeles', 'san-francisco', 'san-diego', 'sacramento'];
 const ncSlugs = ['charlotte', 'raleigh', 'wilmington', 'asheville', 'fayetteville', 'jacksonville-nc', 'denied-insurance-claim-nc'];
 const serviceSlugs = ['water-damage', 'hurricane-damage', 'roof-damage', 'fire-damage', 'mold-claims', 'denied-claims'];
 const publicPaths = new Set(['/', '/contact/', '/company/', '/free-claim-review/', '/service-areas/', '/service-areas/north-carolina/', '/resources/', '/resources/claim-review-guide/', '/es/guia-reclamacion/', '/services/', '/privacy-policy/', '/terms-of-service/', ...citySlugs.map(s => `/service-areas/${s}/`), ...ncSlugs.map(s => `/service-areas/north-carolina/${s}/`), ...serviceSlugs.map(s => `/services/${s}/`)]);
+publicPaths.add(estimateComparisonPath);
 export function safePagePath(value: unknown): string {
   return typeof value === 'string' && publicPaths.has(value) ? value : value === 'unavailable' ? 'unavailable' : 'other';
 }

@@ -6,6 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 import sitemap from '@astrojs/sitemap';
 import { editorialGuides, guideHref } from './src/data/editorial-guides';
+import { estimateComparisonPath } from './src/lib/estimate-comparison';
 
 // Actual content revisions, not build dates. Update only when the page changes materially.
 const revisedCities = ['miami', 'fort-lauderdale', 'west-palm-beach', 'boca-raton', 'orlando', 'kissimmee', 'daytona-beach', 'lakeland', 'tampa', 'fort-myers', 'cape-coral', 'naples', 'jacksonville', 'los-angeles', 'san-francisco', 'san-diego', 'sacramento'];
@@ -20,6 +21,8 @@ const strategyPaths = new Set([
   ...editorialGuides.map(guide => guideHref(guide.slug)),
 ]);
 
+const estimateRevisionPaths = new Set([estimateComparisonPath, '/resources/', '/services/denied-claims/', '/resources/supplemental-homeowners-insurance-claim/', '/resources/recoverable-depreciation/']);
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://allclaimguardians.com',
@@ -31,7 +34,8 @@ export default defineConfig({
       // Asegura que el sitemap liste las URLs canónicas CON barra final
       serialize(item) {
         if (!item.url.endsWith('/')) item.url += '/';
-        item.lastmod = strategyPaths.has(new URL(item.url).pathname) ? '2026-11-25' : restoredPaths.has(new URL(item.url).pathname) ? '2026-11-19' : revisedPaths.has(new URL(item.url).pathname) ? '2026-11-18' : '2026-10-19';
+        const path = new URL(item.url).pathname;
+        item.lastmod = estimateRevisionPaths.has(path) ? '2026-12-03' : strategyPaths.has(path) ? '2026-11-25' : restoredPaths.has(path) ? '2026-11-19' : revisedPaths.has(path) ? '2026-11-18' : '2026-10-19';
         return item;
       },
     }),
