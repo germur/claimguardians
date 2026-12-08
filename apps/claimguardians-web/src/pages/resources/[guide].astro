@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ClaimGuideOpening from '../../components/ClaimGuideOpening.astro';
+import ClaimGuideWorkspace from '../../components/ClaimGuideWorkspace.astro';
 import PageHero from '../../components/PageHero.astro';
 import { editorialGuides, guideHref } from '../../data/editorial-guides';
 import { estimateComparisonPath } from '../../lib/estimate-comparison';
@@ -11,6 +11,7 @@ export function getStaticPaths() {
 
 const { guide } = Astro.props;
 const pageHeading = guide.pageHeading ?? guide.heading;
+const hasWorkspace = ['how-to-file-a-homeowners-insurance-claim', 'water-damage-insurance-claim', 'how-to-file-a-flood-insurance-claim'].includes(guide.slug);
 const links = guide.related.map(slug => editorialGuides.find(item => item.slug === slug)!);
 ---
 <BaseLayout title={guide.title} description={guide.description}>
@@ -22,11 +23,11 @@ const links = guide.related.map(slug => editorialGuides.find(item => item.slug =
       citation: guide.sources.map(([, url]) => url), inLanguage: 'en-US',
     })} />
   </Fragment>
+  {hasWorkspace ? <ClaimGuideWorkspace guide={guide} /> : <>
   <PageHero title={pageHeading} description={guide.intro} eyebrow={guide.category} current={guide.heading} parent={{ label: 'Resources', href: '/resources/' }} ctaLabel="" compact />
   <article class="section-white">
     <div class="section-inner max-w-4xl">
       <div class="space-y-8">
-        <ClaimGuideOpening slug={guide.slug} />
         {guide.sections.map(([heading, copy, link]) => <section>
           <h2 class="text-2xl font-bold text-[#082142] mb-3">{heading}</h2>
           <p class="text-slate-700 leading-relaxed">{copy}</p>
@@ -62,20 +63,6 @@ const links = guide.related.map(slug => editorialGuides.find(item => item.slug =
         </ul>
         <p>Before signing, review <a class="underline text-[#006775]" href="/resources/public-adjuster-fees/">the fee basis and written terms</a>.</p>
       </section>}
-      {guide.slug === 'how-to-file-a-flood-insurance-claim' && <div class="mt-10 space-y-8">
-        <section class="space-y-3" aria-labelledby="flood-claim-miami">
-          <h2 id="flood-claim-miami" class="text-2xl font-bold">Filing a flood damage claim in Miami-Dade</h2>
-          <p>Miami-Dade County may open a <a class="underline text-[#006775]" href="https://www.miamidade.gov/global/service.page?Mduid_service=ser1500318029837608">damage assessment survey</a> after an event. Use it to report local impacts to the county while your flood insurer handles the policy claim.</p>
-        </section>
-        <section class="space-y-3" aria-labelledby="flood-claim-letter">
-          <h2 id="flood-claim-letter" class="text-2xl font-bold">Sample follow-up letter for a flood damage claim</h2>
-          <p>Use this example to follow up after you report the loss.</p>
-          <blockquote class="space-y-3 border-l-4 border-slate-300 pl-4 text-slate-700">
-            <p><strong>Subject:</strong> Documentation for flood claim [claim number]</p>
-            <p>I’m following up on the flood damage reported on [date]. The rooms or items affected include [brief description]. I have [dated photos, a damage inventory or an estimate] ready for review. Please confirm where to submit the records and which forms and deadlines apply to my claim.</p>
-          </blockquote>
-        </section>
-      </div>}
       <section class="bg-slate-50 rounded-2xl p-6 md:p-8 my-10">
         <h2 class="text-2xl font-bold mb-4">Records to gather</h2>
         <ul class="list-disc pl-6 space-y-2 text-slate-700">
@@ -87,7 +74,6 @@ const links = guide.related.map(slug => editorialGuides.find(item => item.slug =
         <p>Tell us what happened and what the insurer has said so far. Bring the records you have available.</p>
         {guide.slug === 'what-is-a-public-adjuster' && <p>If you’re deciding whether to hire someone, compare our <a class="underline text-[#006775]" href="/services/">public adjusting services by type of claim</a> and check which help fits your situation.</p>}
         {guide.slug === 'roof-damage-insurance-claim' && <p>If your property is in southern Palm Beach County, see how to get help with a <a class="underline text-[#006775]" href="/service-areas/boca-raton/">roof or storm claim in Boca Raton</a>.</p>}
-        {guide.slug === 'water-damage-insurance-claim' && <p>If the loss also involves mold, our <a class="underline text-[#006775]" href="/services/mold-claims/">mold-related claim review</a> explains which moisture records and remediation findings to bring.</p>}
         {guide.slug === 'home-insurance-claim-denied' && <p><a class="underline text-[#006775]" href="/service-areas/north-carolina/denied-insurance-claim-nc/">Help with a denied property claim in North Carolina</a></p>}
         {['supplemental-homeowners-insurance-claim', 'recoverable-depreciation'].includes(guide.slug) && <p>If the payment is lower than your contractor’s quote, see <a class="underline text-[#006775]" href={estimateComparisonPath}>what to ask about the insurance payment</a> and which documents to keep handy for a review.</p>}
         {guide.service && <p><a class="underline text-[#006775]" href={guide.service[0]}>{guide.service[1]}</a></p>}
@@ -106,4 +92,5 @@ const links = guide.related.map(slug => editorialGuides.find(item => item.slug =
       </section>
     </div>
   </article>
+  </>}
 </BaseLayout>

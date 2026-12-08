@@ -69,7 +69,7 @@ test('claim guides render the requested first step and keep flood routing specif
   const floodLinks = pages.get(water).all.filter(n => n.tagName === 'a' && attr(n, 'href') === flood);
   assert.equal(floodLinks.length, 1);
   const scenario = floodLinks[0].parentNode.parentNode;
-  assert.equal(clean(text(nodes(scenario).find(n => n.tagName === 'h3'))), 'Water rising from outside');
+  assert.equal(clean(text(nodes(scenario.parentNode).find(n => n.tagName === 'strong'))), 'Water rising from outside');
 });
 
 test('internal links and fragments resolve, and every indexable page is reachable from home', async () => {

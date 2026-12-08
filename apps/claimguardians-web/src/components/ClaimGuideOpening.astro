@@ -1,70 +1,104 @@
 ---
+import Icon from './DesignIcon.astro';
 import { waterDamageScenarios } from '../data/editorial-guides';
 
 interface Props { slug: string }
 const { slug } = Astro.props;
+const scenarioIcons = ['pipe', 'water', 'rain', 'drain-backup', 'flood'];
 ---
 
 {slug === 'how-to-file-a-homeowners-insurance-claim' && (
-  <section aria-labelledby="home-claim-first-call" class="space-y-4">
-    <h2 id="home-claim-first-call" class="text-2xl font-bold text-[#082142]">What to say on your first call</h2>
-    <ol class="list-decimal space-y-3 pl-5 text-slate-700">
-      <li><strong>Call your homeowners insurer’s claims line.</strong> Look on your declarations page or in your online policy account. If you cannot find the number, ask your insurance agent where to report the loss.</li>
-      <li><strong>Have the basic facts ready.</strong> Give your name, property address, a phone number where you can be reached, and your policy number if you have it. Say when you noticed the damage, which rooms or belongings were affected, and what you have done to protect the property.</li>
-      <li><strong>Before you hang up, ask for three things.</strong> Get your claim number, the portal or address for sending photos and other evidence, and the next step. If an adjuster will contact you, ask when to expect the call and who to contact if you need to follow up.</li>
-    </ol>
-    <div class="space-y-2 rounded-2xl bg-slate-50 p-5 text-slate-700">
-      <h3 class="font-bold text-[#082142]">Example call</h3>
-      <blockquote class="border-l-4 border-slate-300 pl-4">
-        Hi, I’d like to open a homeowners claim. I found water in the kitchen this morning and shut off the supply. I have photos of the floor and cabinets. Can I get my claim number, where to send the photos, and what happens next?
-      </blockquote>
+  <section aria-labelledby="home-claim-first-call" class="claim-opening">
+    <h2 id="home-claim-first-call">What to say on your first call</h2>
+    <div class="claim-call-grid">
+      <ol class="claim-call-steps">
+        <li>
+          <h3>Find the claims number</h3>
+          <p>Call your homeowners insurer’s claims line. Look on your policy’s declarations page or in your online account. Your insurance agent can help you find it.</p>
+        </li>
+        <li>
+          <h3>Have the basic facts ready</h3>
+          <p>Give your name, property address, phone number, and policy number if available. Say when you noticed the damage, what it affected, and what you did to protect the property.</p>
+        </li>
+      </ol>
+      <div class="claim-call-script">
+        <h3 class="claim-icon-heading"><Icon name="phone" size={19} /> Example call</h3>
+        <blockquote>“Hi, I’d like to open a homeowners claim. I found water in the kitchen this morning and shut off the supply. I have photos of the floor and cabinets. Can I get my claim number, where to send the photos, and what happens next?”</blockquote>
+      </div>
+    </div>
+    <div class="claim-call-answers">
+      <h3>Before you hang up, ask for these three things</h3>
+      <ul>
+        <li><strong class="claim-icon-heading"><Icon name="claim-number" size={18} /> Your claim number</strong><span>Use it when you follow up.</span></li>
+        <li><strong class="claim-icon-heading"><Icon name="upload" size={18} /> Where to send evidence</strong><span>Ask for the portal or address.</span></li>
+        <li><strong class="claim-icon-heading"><Icon name="clock" size={18} /> What happens next</strong><span>Ask when to expect the adjuster's call and whom to contact if you need to follow up.</span></li>
+      </ul>
     </div>
   </section>
 )}
 
 {slug === 'water-damage-insurance-claim' && (
-  <section aria-labelledby="water-source-comparison" class="space-y-4">
-    <h2 id="water-source-comparison" class="text-2xl font-bold text-[#082142]">Compare five possible sources of water damage</h2>
-    <p class="text-slate-700">Homeowners insurance may cover damage from a sudden plumbing accident, depending on your policy. For gradual leaks, rain entry, sewer backups, or rising water, check your policy exclusions, any water backup endorsement, and whether you have separate flood insurance.</p>
-    <ul class="space-y-3" aria-label="Water damage scenarios">
-      {waterDamageScenarios.map(scenario => (
-        <li class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-          <h3 class="text-lg font-bold text-[#082142]">{scenario.heading}</h3>
-          <dl class="mt-3 grid gap-3 md:grid-cols-3">
-            <div><dt class="font-bold text-[#082142]">What you might notice</dt><dd class="text-slate-700">{scenario.clue}</dd></div>
-            <div><dt class="font-bold text-[#082142]">What to save</dt><dd class="text-slate-700">{scenario.evidence}</dd></div>
-            <div><dt class="font-bold text-[#082142]">What to ask your insurer</dt><dd class="text-slate-700">{scenario.question}</dd></div>
-          </dl>
-          {scenario.link && <p class="mt-3"><a class="underline text-[#006775]" href={scenario.link[0]}>{scenario.link[1]}</a></p>}
+  <section aria-labelledby="water-source-comparison" class="claim-opening">
+    <h2 id="water-source-comparison">Compare five possible sources of water damage</h2>
+    <p class="claim-opening-note">Homeowners insurance may cover damage from a sudden plumbing accident, depending on your policy. For gradual leaks, rain entry, sewer backups, or rising water, check your policy exclusions, any water backup endorsement, and whether you have separate flood insurance.</p>
+    <ul class="claim-scenarios" aria-label="Water damage scenarios">
+      {waterDamageScenarios.map((scenario, index) => (
+        <li>
+          <details open={index === 0}>
+            <summary>
+              <h3 class="claim-scenario-label">
+                <span class="claim-scenario-icon"><Icon name={scenarioIcons[index]} size={23} /></span>
+                <span class="claim-scenario-summary"><strong>{scenario.heading}</strong><span>{scenario.clue}</span></span>
+                <span class="claim-disclosure-mark" aria-hidden="true"></span>
+              </h3>
+            </summary>
+            <div class="claim-scenario-body">
+              <dl>
+                <div><dt class="claim-icon-heading"><Icon name="camera" size={17} /> What to save</dt><dd>{scenario.evidence}</dd></div>
+                <div><dt class="claim-icon-heading"><Icon name="question" size={17} /> What to ask your insurer</dt><dd>{scenario.question}</dd></div>
+              </dl>
+              {scenario.link && <p><a class="claim-inline-action" href={scenario.link[0]}>{scenario.link[1]} <Icon size={19} /></a></p>}
+            </div>
+          </details>
         </li>
       ))}
     </ul>
-    <div class="space-y-2 rounded-2xl bg-slate-50 p-5 text-slate-700">
-      <h3 class="font-bold text-[#082142]">If you’re unsure where the water came from</h3>
+    <div class="claim-note">
+      <h3>If you’re unsure where the water came from</h3>
       <p>Record when and where you first saw water, which surfaces were wet, and the path you could see. Take dated photos from a safe spot. Tell the insurer that the source is still unknown and ask what kind of inspection would help establish it. Keep any later professional findings with your original notes.</p>
     </div>
   </section>
 )}
 
 {slug === 'how-to-file-a-flood-insurance-claim' && (
-  <section aria-labelledby="flood-claim-contact" class="space-y-4">
-    <h2 id="flood-claim-contact" class="text-2xl font-bold text-[#082142]">Find the claims contact on your flood policy</h2>
-    <p class="text-slate-700">Look at the declarations page, policy packet, or renewal notice for the insurer or administrator and its claims number. Look for a National Flood Insurance Program (NFIP) label as well as the company name. A participating company can handle an NFIP policy.</p>
-    <dl class="space-y-3">
-      <div class="rounded-2xl bg-slate-50 p-5">
-        <dt class="font-bold text-[#082142]">NFIP Direct</dt>
-        <dd class="mt-1 text-slate-700">If your policy is with NFIP Direct, call <a class="underline text-[#006775]" href="tel:+18006386620">800-638-6620</a> to report the loss.</dd>
-      </div>
-      <div class="rounded-2xl bg-slate-50 p-5">
-        <dt class="font-bold text-[#082142]">NFIP through a participating company (Write Your Own)</dt>
-        <dd class="mt-1 text-slate-700">Call the claims number for the company named on the policy. That company handles the claim for your NFIP policy.</dd>
-      </div>
-      <div class="rounded-2xl bg-slate-50 p-5">
-        <dt class="font-bold text-[#082142]">Private flood insurance</dt>
-        <dd class="mt-1 text-slate-700">Report the loss to the private insurer or claims administrator listed on your policy. Ask for its filing instructions and a claim number.</dd>
-      </div>
-    </dl>
-    <p class="text-slate-700">If the paperwork is unclear, ask the agent who sold the policy to identify the carrier and claims contact. If you think it may be an NFIP policy, contact <a class="underline text-[#006775]" href="https://www.floodsmart.gov/contact">FloodSmart’s NFIP Help Center</a> at <a class="underline text-[#006775]" href="tel:+18773362627">877-336-2627</a> for help finding your agent or carrier.</p>
-    <p class="text-slate-700">When you report the loss, have the property address, date of flooding, and policy number if available. Ask for the claim number and how to send evidence. A request for disaster assistance is a separate process from opening a claim with your flood insurer.</p>
+  <section aria-labelledby="flood-claim-contact" class="claim-opening">
+    <h2 id="flood-claim-contact">Find the claims contact on your flood policy</h2>
+    <p class="claim-opening-note">Check the declarations page, policy packet, or renewal notice for the insurer or administrator and its claims number. Look for a National Flood Insurance Program (NFIP) label as well as the company name.</p>
+    <div class="claim-policy">
+      <section>
+        <span class="claim-policy-icon"><Icon name="shield" size={22} /></span>
+        <h3>NFIP Direct</h3>
+        <p>If the policy names NFIP Direct, call its claims line to report the loss.</p>
+        <a class="claim-policy-phone" href="tel:+18006386620"><Icon name="phone" size={17} /> 800-638-6620</a>
+      </section>
+      <section>
+        <span class="claim-policy-icon"><Icon name="denied" size={22} /></span>
+        <h3>NFIP through another company</h3>
+        <p>For a Write Your Own (WYO) policy, call the claims number for the participating company named on your policy.</p>
+      </section>
+      <section>
+        <span class="claim-policy-icon"><Icon name="roof" size={22} /></span>
+        <h3>Private flood insurance</h3>
+        <p>Call the private insurer or claims administrator listed on your policy. Ask for its filing instructions and a claim number.</p>
+      </section>
+    </div>
+    <div class="claim-note">
+      <h3>Can’t tell who handles it?</h3>
+      <p>Ask the agent who sold the policy to identify the carrier and claims contact. If it may be an NFIP policy, contact <a href="https://www.floodsmart.gov/contact">FloodSmart’s NFIP Help Center</a> at <a href="tel:+18773362627">877-336-2627</a> for help finding your agent or carrier.</p>
+    </div>
+    <div class="claim-report">
+      <h3>When you report the loss</h3>
+      <p>Have the property address, date of flooding, and policy number if available. Ask for the claim number and how to send evidence. A request for disaster assistance is a separate process from opening a claim with your flood insurer.</p>
+    </div>
   </section>
 )}

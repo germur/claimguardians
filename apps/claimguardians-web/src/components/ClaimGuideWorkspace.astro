@@ -1,0 +1,100 @@
+---
+import ClaimGuideOpening from './ClaimGuideOpening.astro';
+import Icon from './DesignIcon.astro';
+import { editorialGuides, guideHref, type EditorialGuide } from '../data/editorial-guides';
+import '../styles/claim-guide-workspace.css';
+
+interface Props { guide: EditorialGuide }
+const { guide } = Astro.props;
+
+const opening = guide.slug === 'water-damage-insurance-claim'
+  ? { icon: 'water', jumps: [['water-source-comparison', 'Compare water sources'], ['claim-step-2', 'Save your drying records'], ['claim-step-3', 'Compare repair estimates']] }
+  : guide.slug === 'how-to-file-a-flood-insurance-claim'
+    ? { icon: 'flood', jumps: [['flood-claim-contact', 'Find your claims contact'], ['claim-step-1', 'Document the damage'], ['claim-step-3', 'Confirm forms and deadlines']] }
+    : { icon: 'phone', jumps: [['home-claim-first-call', 'Get ready for the call'], ['claim-step-1', 'Prepare for the inspection'], ['claim-step-2', 'Review the estimate']] };
+const related = guide.related.map(slug => editorialGuides.find(item => item.slug === slug)!);
+const flood = guide.slug === 'how-to-file-a-flood-insurance-claim';
+const water = guide.slug === 'water-damage-insurance-claim';
+---
+
+<div class="claim-workspace">
+  <header class="claim-masthead">
+    <div class="claim-shell">
+      <nav class="claim-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span><a href="/resources/">Resources</a><span aria-hidden="true">/</span><span aria-current="page">{guide.category}</span>
+      </nav>
+      <div class="claim-masthead-grid">
+        <div class="claim-headline">
+          <h1>{guide.pageHeading ?? guide.heading}</h1>
+          <p>{guide.intro}</p>
+        </div>
+        <nav class="claim-jumps" aria-label="On this page">
+          <p><span class="claim-jump-icon"><Icon name={opening.icon} size={21} /></span>Find your next step</p>
+          <ol>
+            {opening.jumps.map(([id, label]) => <li><a href={`#${id}`}>{label}<Icon name="arrow-down" size={18} /></a></li>)}
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <div class="claim-shell claim-layout">
+    <article class="claim-article">
+      <ClaimGuideOpening slug={guide.slug} />
+      <div class="claim-followup">
+        {guide.sections.map(([heading, copy, link], index) => (
+          <section id={`claim-step-${index + 1}`} class:list={['claim-step', { 'claim-example': water && index === 3 }]}>
+            <h2>{heading}</h2>
+            <p>{copy}</p>
+            {link && <p><a class="claim-inline-action" href={link[0]}>{link[1]} <Icon size={19} /></a></p>}
+          </section>
+        ))}
+        {flood && <>
+          <section class="claim-step" aria-labelledby="flood-claim-miami">
+            <h2 id="flood-claim-miami">Filing a flood damage claim in Miami-Dade</h2>
+            <p>Miami-Dade County may open a <a href="https://www.miamidade.gov/global/service.page?Mduid_service=ser1500318029837608">damage assessment survey</a> after an event. Use it to report local impacts to the county while your flood insurer handles the policy claim.</p>
+          </section>
+          <section class="claim-step claim-example" aria-labelledby="flood-claim-letter">
+            <h2 id="flood-claim-letter">Sample follow-up letter</h2>
+            <blockquote>
+              <p><strong>Subject:</strong> Documentation for flood claim [claim number]</p>
+              <p>I'm following up on the flood damage reported on [date]. The rooms or items affected include [brief description]. I have [dated photos, a damage inventory or an estimate] ready for review. Please confirm where to submit the records and which forms and deadlines apply to my claim.</p>
+            </blockquote>
+          </section>
+        </>}
+      </div>
+    </article>
+    <aside class="claim-side" aria-labelledby="claim-records">
+      <div class="claim-records">
+        <span class="claim-records-icon"><Icon name="denied" size={21} /></span>
+        <h2 id="claim-records">Records to gather</h2>
+        <ul>
+          {guide.checklist.map(item => <li><label><input type="checkbox" /> <span>{item}</span></label></li>)}
+        </ul>
+      </div>
+    </aside>
+  </div>
+  <div class="claim-shell claim-end">
+    <section class="claim-support">
+      <div>
+        <h2>Get help with your next step</h2>
+        <p>Tell us what happened and what the insurer has said so far. Bring the records you have available.</p>
+        {water && <p><a class="claim-support-link" href="/services/mold-claims/">What to bring for a mold-related claim review</a></p>}
+        {guide.service && <a class="claim-support-link" href={guide.service[0]}>{guide.service[1]}</a>}
+      </div>
+      <a class="claim-support-primary" href="/free-claim-review/">Request a free claim review <Icon size={20} /></a>
+    </section>
+    <div class="claim-reading">
+      <section>
+        <h2>Related guides</h2>
+        <ul>
+          {related.map(item => <li><a href={guideHref(item.slug)}>{item.heading}</a></li>)}
+          <li><a href="/resources/claim-review-guide/">Property claim review checklist</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Sources</h2>
+        <ul>{guide.sources.map(([label, url]) => <li><a href={url}>{label}</a></li>)}</ul>
+      </section>
+    </div>
+  </div>
+</div>
