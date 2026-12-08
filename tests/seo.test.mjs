@@ -42,8 +42,34 @@ test('sitemap lists exactly the indexable canonical pages', async () => {
   }
   for (const match of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
     const lastmod = match[1].match(/<lastmod>(.*?)<\/lastmod>/)?.[1];
-    assert.ok(lastmod && /^2026-(10-19|11-18|11-19|11-25|12-03)(T.*)?$/.test(lastmod), 'Stable content modification date required');
+    assert.ok(lastmod && /^2026-(10-19|11-18|11-19|11-25|12-03|12-07)(T.*)?$/.test(lastmod), 'Stable content modification date required');
   }
+});
+
+test('claim guides render the requested first step and keep flood routing specific to exterior water', () => {
+  const home = '/resources/how-to-file-a-homeowners-insurance-claim/';
+  const water = '/resources/water-damage-insurance-claim/';
+  const flood = '/resources/how-to-file-a-flood-insurance-claim/';
+  const openings = [
+    [home, 'How to start your home insurance claim', 'home-claim-first-call'],
+    [water, 'Water damage insurance claim checklist', 'water-source-comparison'],
+    [flood, 'Who to contact to start a flood insurance claim', 'flood-claim-contact'],
+  ];
+  for (const [url, title, openingId] of openings) {
+    const { all } = pages.get(url);
+    assert.deepEqual(all.filter(n => n.tagName === 'h1').map(n => clean(text(n))), [title]);
+    const article = all.find(n => n.tagName === 'article');
+    const firstSection = nodes(article).find(n => n.tagName === 'section');
+    assert.equal(attr(firstSection, 'aria-labelledby'), openingId);
+    const firstNodes = nodes(firstSection);
+    assert.ok(firstNodes.every(n => n.tagName !== 'astro-island' && n.tagName !== 'script'));
+    assert.ok(firstNodes.every(n => attr(n, 'href') !== '/free-claim-review/'));
+  }
+
+  const floodLinks = pages.get(water).all.filter(n => n.tagName === 'a' && attr(n, 'href') === flood);
+  assert.equal(floodLinks.length, 1);
+  const scenario = floodLinks[0].parentNode.parentNode;
+  assert.equal(clean(text(nodes(scenario).find(n => n.tagName === 'h3'))), 'Water rising from outside');
 });
 
 test('internal links and fragments resolve, and every indexable page is reachable from home', async () => {
@@ -75,6 +101,7 @@ test('priority claim pages have descriptive links inside related content', () =>
     ['/resources/', '/resources/what-is-a-public-adjuster/#verify-adjuster-license'],
     ['/resources/what-is-a-public-adjuster/', '/services/'],
     ['/resources/roof-damage-insurance-claim/', '/service-areas/boca-raton/'],
+    ['/resources/how-to-file-a-homeowners-insurance-claim/', '/resources/how-to-read-an-insurance-claim-estimate/'],
     ['/resources/water-damage-insurance-claim/', '/services/mold-claims/'],
     ['/services/denied-claims/', '/resources/home-insurance-claim-denied/'],
     ['/services/denied-claims/', '/resources/how-to-read-an-insurance-claim-estimate/'],

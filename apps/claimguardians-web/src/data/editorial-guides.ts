@@ -1,11 +1,14 @@
+import { estimateComparisonPath } from '../lib/estimate-comparison';
+
 export interface EditorialGuide {
   slug: string;
   title: string;
   heading: string;
+  pageHeading?: string;
   description: string;
   intro: string;
   category: string;
-  sections: [string, string][];
+  sections: [string, string, [string, string]?][];
   checklist: string[];
   sources: [string, string][];
   service?: [string, string];
@@ -26,6 +29,40 @@ const fees = 'public-adjuster-fees';
 const adjuster = 'what-is-a-public-adjuster';
 const supplement = 'supplemental-homeowners-insurance-claim';
 const depreciation = 'recoverable-depreciation';
+
+export const waterDamageScenarios = [
+  {
+    heading: 'Sudden plumbing event',
+    clue: 'Water appeared all at once near a burst pipe, failed supply line, or broken appliance hose.',
+    evidence: 'Photograph the source and affected areas when safe. Save the plumber’s findings and record when the water was shut off.',
+    question: 'Which policy provisions apply to a sudden discharge, and how does the policy treat the failed part and the damage it caused?',
+  },
+  {
+    heading: 'Gradual leak',
+    clue: 'A stain, damp cabinet, or warped floor has grown over time or reappears after use.',
+    evidence: 'Save dated photos, earlier repair records, and the plumber’s observations. Note when you first noticed each sign.',
+    question: 'How does the policy address repeated leakage or seepage, and what records would help establish the timeline?',
+  },
+  {
+    heading: 'Rain entering through an opening',
+    clue: 'Water marks start near a damaged roof, window, or door after rain.',
+    evidence: 'Photograph the interior path and any visible opening from a safe location. Save an inspection report and record when the storm and water entry were observed.',
+    question: 'Does the policy distinguish a storm-created opening from other rain entry, and what evidence would show how the water got in?',
+  },
+  {
+    heading: 'Sewer or drain backup',
+    clue: 'Water came up through a floor drain, toilet, or other plumbing fixture.',
+    evidence: 'Save photos taken safely, a plumber’s report on where the water backed up, and any professional cleanup records.',
+    question: 'Is there a water-backup endorsement? What limits, deductible, and documentation apply?',
+  },
+  {
+    heading: 'Water rising from outside',
+    clue: 'Water gathered or rose outside before coming in, with marks near a door or along an exterior wall.',
+    evidence: 'Keep dated photos of exterior and interior water lines, affected rooms, and any observations of where water entered.',
+    question: 'Which policy should I report this under, and who handles the claim if I have separate flood insurance?',
+    link: [`/resources/${flood}/`, 'How to file a flood insurance claim'],
+  },
+];
 
 export const editorialGuides: EditorialGuide[] = [
   {
@@ -52,16 +89,17 @@ export const editorialGuides: EditorialGuide[] = [
     slug: flood,
     title: 'How to File a Flood Insurance Claim | Claim Guardians',
     heading: 'How to file a flood insurance claim',
-    description: 'Identify your flood policy, report the loss, record damage safely and prepare the documents your flood insurer requests.',
-    intro: 'Report the flood loss to the company or agent listed on your flood policy as soon as you can safely do so. Ask for your claim number and for the filing instructions that apply to your specific policy.',
+    pageHeading: 'Who to contact to start a flood insurance claim',
+    description: 'Find who handles your NFIP Direct, Write Your Own, or private flood claim. Then document the damage, meet the adjuster, and confirm what to file.',
+    intro: 'Find the claims contact on your flood policy and report the loss as soon as you can safely do so. Who takes the claim depends on how your flood policy was issued.',
     category: 'Filing a claim',
     sections: [
-      ['Find the right insurance policy', 'Look for a separate flood policy or flood endorsement. Standard homeowners policies generally exclude flooding. Check whether your flood coverage is through the National Flood Insurance Program or a private insurer because the forms and deadlines can differ.'],
-      ['Record the damage before cleanup', 'When it is safe to enter, photograph the water line, affected rooms and damaged items. Keep estimates, receipts and an inventory. Ask your insurer what to document before discarding damaged items.'],
-      ['Review the adjuster report and filing requirements', 'Confirm whether your insurer needs a signed proof of loss, which documents to attach, and when they are due. If damage is missing from the scope, identify the affected rooms or items and send evidence through the insurer’s requested channel.'],
+      ['Document the damage before cleanup', 'When it is safe to enter, photograph water lines inside and out, affected rooms, and damaged belongings. Make an inventory and keep estimates and cleanup receipts. Ask the claim handler what to photograph or retain before discarding damaged items.'],
+      ['Meet the adjuster and review the scope', 'Show the adjuster each affected area, share your inventory and photos, and point out places that were unsafe to access. Ask for the written scope and how to report damage or items that are missing from it.'],
+      ['Confirm forms and deadlines in writing', 'Ask the claim handler which forms and supporting records are required, where to send them, and the due date for each. For an NFIP claim, confirm what your signed Proof of Loss must include and whether any FEMA extension applies. For private flood insurance, follow your policy and ask your insurer to confirm its forms and deadlines. Keep copies and submission receipts.'],
     ],
     checklist: ['Flood policy and claim number', 'Dated room photos and water-line photos', 'Inventory, estimates and cleanup receipts', 'Written insurer instructions for forms and deadlines'],
-    sources: [floodSmart, naic, ['NFIP claim checklist for policyholders', 'https://www.floodsmart.gov/claims-checklist'], ['Miami-Dade County damage reporting', 'https://www.miamidade.gov/global/service.page?Mduid_service=ser1500318029837608']],
+    sources: [floodSmart, ['FloodSmart contacts for NFIP policyholders', 'https://www.floodsmart.gov/contact'], ['NFIP claim checklist for policyholders', 'https://www.floodsmart.gov/claims-checklist'], ['Miami-Dade County damage reporting', 'https://www.miamidade.gov/global/service.page?Mduid_service=ser1500318029837608']],
     related: [water, fileClaim],
   },
   {
@@ -104,14 +142,14 @@ export const editorialGuides: EditorialGuide[] = [
     slug: fileClaim,
     title: 'How to File a Homeowners Insurance Claim | Claim Guardians',
     heading: 'How to file a homeowners insurance claim',
-    description: 'A practical walkthrough for reporting home damage, preserving evidence and reviewing your insurer’s estimate.',
-    intro: 'When it is safe to do so, document the damage and notify your insurer using the contact information on your policy. Get the claim number, next steps and document requirements in writing.',
+    pageHeading: 'How to start your home insurance claim',
+    description: 'Find your insurer’s claims number, prepare for your first call, and get your claim number, evidence instructions, and next step before you hang up.',
+    intro: 'Call the claims number on your homeowners policy to report the damage. You can start with the basic facts and send photos or estimates as you gather them.',
     category: 'Filing a claim',
     sections: [
-      ['Record what happened', 'Write down when you first noticed the loss and which rooms or belongings were affected. Keep photos, receipts and records of reasonable temporary steps taken to protect the property.'],
-      ['Prepare for the inspection', 'Share an inventory, photos and relevant estimates. Mark any areas that are inaccessible and ask how to document damage discovered during later repair work.'],
-      ['Review the insurer’s written response', 'Match your inventory and scope to the insurer estimate. Ask how deductions, depreciation or limits were applied, and how the insurer accepts additional records.'],
-      ['When to file and how to track the timeline', 'Report the loss promptly and confirm any notice, proof-of-loss and repair documentation requirements under your policy and state rules. Ask the insurer to explain the next milestone. Inspection, repair estimates and additional records can affect how long a review takes. Use your claim number when following up and keep a dated record.'],
+      ['Prepare for the inspection', 'Show the adjuster each affected room and share your photos, inventory, and any estimates you have. Point out areas that were unsafe to access. Keep receipts for temporary steps to protect your home, and ask how to report damage found during repairs.'],
+      ['Review the insurer’s written estimate', 'Check that the estimate includes the affected rooms and the work the adjuster observed. If a room or repair is missing, ask how to submit photos or an estimate for that item.', [estimateComparisonPath, 'How to compare the insurer and contractor estimates line by line']],
+      ['Keep a record as the claim moves forward', 'Use your claim number when you follow up. Keep dated notes of calls, copies of what you send, and any deadlines the insurer confirms for forms or supporting records.'],
       ['How the deductible appears on the payment', 'Your deductible is the part of a covered loss you are responsible for under the policy. Check which deductible the insurer used and confirm how it appears separately from depreciation, excluded items or other adjustments. Ask whether a separate deductible applies to the reported cause.'],
       ['Can you withdraw a homeowners insurance claim?', 'If your claim is still open, ask the insurer whether you can withdraw it and how to make that request in writing. Ask for written confirmation of the status, any prior payment or steps you may need to take, and how the claim will be recorded. A withdrawn claim can still be part of your claims history.'],
       ['Can a home or roof claim affect your premium?', 'Insurers can consider claims history when setting or renewing a premium. The impact of a single claim depends on the insurer, its rating rules, your policy and the circumstances of the loss. If you want to understand a change at renewal, ask the insurer what factors affected the price.'],
@@ -124,20 +162,19 @@ export const editorialGuides: EditorialGuide[] = [
     slug: water,
     title: 'Water Damage Insurance Claim Checklist | Claim Guardians',
     heading: 'Water damage insurance claim checklist',
-    description: 'Document the source and scope of water damage, organize drying records and check which policy may apply.',
-    intro: 'When you report water damage, describe where the water came from, when you noticed it and which rooms it reached. These facts help your insurer identify which parts of the policy to review.',
+    description: 'Compare five possible sources of water damage, see what evidence to keep, and learn what to ask your insurer about your policy.',
+    intro: 'Start with where you first saw the water and which rooms it reached. Use those clues to decide what to document and which policy provisions to ask your insurer about.',
     category: 'Damage documentation',
     sections: [
-      ['Identify how the water reached the building', 'Record whether the water came from inside plumbing, entered through a possible storm-created opening, or rose from outside. Each scenario can involve different policy provisions, exclusions or separate flood coverage.'],
-      ['If you suspect a water leak', 'Keep the plumber’s finding about the source and indicate when the leak was discovered and stopped. Record each affected area and save the drying logs and invoices. If the insurer cites gradual leakage or another exclusion, ask how it applies to the facts in the report.'],
-      ['What to document in a kitchen, basement or ceiling', 'For a kitchen or an air-conditioning leak, ask for a report that identifies where the water started and when it was stopped. For a basement, record whether water rose from outside or escaped from plumbing inside. For stained ceilings or wet flooring, photograph the areas reached and keep notes on which materials dried in place and which had to be removed.'],
-      ['Create a dated record', 'Take photos when it is safe, keep receipts for drying and temporary protection, and ask contractors for written findings. Record when the water was stopped and when materials were removed.'],
-      ['Compare the restoration and insurer estimates', 'Group the disputed items by room and type of work, such as drying, demolition or rebuilding. Ask for the specific reason when an item appears in one estimate and is missing from the other.'],
+      ['Report what you observed', 'Contact the claims number on your policy and give the date, the affected rooms, and any professional findings you have. Ask how to submit records, when to expect an inspection, and which provisions the insurer will review.'],
+      ['Keep a room-by-room record of drying and removal', 'Record when the water stopped and keep the mitigation company’s moisture readings, drying logs, invoices, and photos. Note which materials dried in place and which had to be removed.'],
+      ['Compare the restoration and insurer estimates', 'Match each room and type of work, such as drying, removal, or rebuilding. If an item appears on one estimate, ask where the other estimate accounts for it.'],
+      ['Example of a burst pipe reaching two rooms', 'In this fictional case, water from a burst pipe reaches the hallway and a bedroom. The insurer’s estimate lists only the hallway. Send the dated bedroom photos and the bedroom readings from the drying log. Ask whether the estimate includes the bedroom under another line or whether the adjuster needs more evidence to review it.'],
     ],
-    checklist: ['Date, suspected source and affected rooms', 'Dated photos and plumbing or contractor reports', 'Mitigation invoices and drying records', 'Any flood policy and insurer correspondence'],
-    sources: [naic, floodSmart, california],
+    checklist: ['Date first noticed, observed water path, and affected rooms', 'Dated photos and plumbing or contractor reports', 'Mitigation invoices and drying records', 'Relevant policies and insurer correspondence'],
+    sources: [naic, ['Texas Department of Insurance guidance on water damage', 'https://www.tdi.texas.gov/consumer/storms/home-damaged-faq.html'], california],
     service: ['/services/water-damage/', 'Public adjusting for water damage claims'],
-    related: [flood, roof, fileClaim],
+    related: [roof, fileClaim],
   },
   {
     slug: adjuster,

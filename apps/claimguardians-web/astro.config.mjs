@@ -22,6 +22,11 @@ const strategyPaths = new Set([
 ]);
 
 const estimateRevisionPaths = new Set([estimateComparisonPath, '/resources/', '/services/denied-claims/', '/resources/supplemental-homeowners-insurance-claim/', '/resources/recoverable-depreciation/']);
+const claimGuideRevisionPaths = new Set([
+  '/resources/how-to-file-a-homeowners-insurance-claim/',
+  '/resources/water-damage-insurance-claim/',
+  '/resources/how-to-file-a-flood-insurance-claim/',
+]);
 
 // https://astro.build/config
 export default defineConfig({
@@ -35,7 +40,7 @@ export default defineConfig({
       serialize(item) {
         if (!item.url.endsWith('/')) item.url += '/';
         const path = new URL(item.url).pathname;
-        item.lastmod = estimateRevisionPaths.has(path) ? '2026-12-03' : strategyPaths.has(path) ? '2026-11-25' : restoredPaths.has(path) ? '2026-11-19' : revisedPaths.has(path) ? '2026-11-18' : '2026-10-19';
+        item.lastmod = claimGuideRevisionPaths.has(path) ? '2026-12-07' : estimateRevisionPaths.has(path) ? '2026-12-03' : strategyPaths.has(path) ? '2026-11-25' : restoredPaths.has(path) ? '2026-11-19' : revisedPaths.has(path) ? '2026-11-18' : '2026-10-19';
         return item;
       },
     }),
